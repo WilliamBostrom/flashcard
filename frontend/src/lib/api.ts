@@ -19,6 +19,14 @@ export interface Item {
   updatedAt: string;
 }
 
+export interface Flashcard {
+  id: string;
+  title: string;
+  text: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface AuthResponse {
   message: string;
   user: User;
@@ -268,4 +276,77 @@ export function handleApiError(error: unknown): string {
   }
 
   return "Ett oväntat fel uppstod";
+}
+
+// ===== FLASHCARD FUNCTIONS =====
+
+export interface CreateFlashcardData {
+  title: string;
+  text: string;
+}
+
+export interface UpdateFlashcardData {
+  title?: string;
+  text?: string;
+}
+
+export interface FlashcardsResponse {
+  flashcards: Flashcard[];
+}
+
+// Hämta alla flashcards
+export async function getFlashcards(): Promise<FlashcardsResponse> {
+  const response = await authenticatedFetch(`${API_BASE_URL}/api/flashcards`);
+  return response.json();
+}
+
+// Hämta specifikt flashcard
+export async function getFlashcard(
+  id: string
+): Promise<{ flashcard: Flashcard }> {
+  const response = await authenticatedFetch(
+    `${API_BASE_URL}/api/flashcards/${id}`
+  );
+  return response.json();
+}
+
+// Skapa nytt flashcard
+export async function createFlashcard(
+  data: CreateFlashcardData
+): Promise<{ message: string; flashcard: Flashcard }> {
+  const response = await authenticatedFetch(`${API_BASE_URL}/api/flashcards`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  return response.json();
+}
+
+// Uppdatera flashcard
+export async function updateFlashcard(
+  id: string,
+  data: UpdateFlashcardData
+): Promise<{ message: string; flashcard: Flashcard }> {
+  const response = await authenticatedFetch(
+    `${API_BASE_URL}/api/flashcards/${id}`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    }
+  );
+  return response.json();
+}
+
+// Ta bort flashcard
+export async function deleteFlashcard(
+  id: string
+): Promise<{ message: string }> {
+  const response = await authenticatedFetch(
+    `${API_BASE_URL}/api/flashcards/${id}`,
+    {
+      method: "DELETE",
+    }
+  );
+  return response.json();
 }

@@ -20,44 +20,27 @@ model User {
   updatedAt DateTime @updatedAt
   
   // Relationer
-  decks     Deck[]
-  items     Item[]
+  items       Item[]
+  flashcards  Flashcard[]
   
   @@map("users")
 }
 
-// Exempel modell för flashcards
+// Flashcard modell för Quizlet-liknande funktionalitet
 model Flashcard {
   id          String   @id @default(cuid())
-  front       String
-  back        String
-  category    String?
-  difficulty  Int      @default(1) // 1-5 skala
+  title       String   // Fråga
+  text        String   // Svar
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   
   // Relationer
-  deckId      String?
-  deck        Deck?    @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   
   @@map("flashcards")
 }
 
-// Exempel modell för flashcard decks
-model Deck {
-  id          String      @id @default(cuid())
-  name        String
-  description String?
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
-  
-  // Relationer
-  userId      String
-  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  flashcards  Flashcard[]
-  
-  @@map("decks")
-}
 
 // Item modell för CRUD operationer
 model Item {

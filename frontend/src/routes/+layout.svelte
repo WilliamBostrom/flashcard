@@ -43,6 +43,9 @@
           <a href="/items" class="hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">
             Items
           </a>
+          <a href="/flashcards" class="hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">
+            Flashcards
+          </a>
           {#if user}
             <span class="text-sm text-blue-100">
               Hej, {user.name || user.email}!

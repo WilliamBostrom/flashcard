@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import { PrismaClient } from "@prisma/client";
 import authRoutes from "./routes/auth";
 import itemsRoutes from "./routes/items";
+import flashcardsRoutes from "./routes/flashcards";
 import { authenticateToken } from "./middleware/auth";
 
 // Ladda miljövariabler
@@ -49,6 +50,9 @@ app.use("/auth", authRoutes);
 
 // Items routes (kräver autentisering)
 app.use("/api/items", authenticateToken, itemsRoutes);
+
+// Flashcards routes (kräver autentisering)
+app.use("/api/flashcards", authenticateToken, flashcardsRoutes);
 
 // Skyddad route exempel
 app.get("/api/protected", authenticateToken, (req, res) => {
