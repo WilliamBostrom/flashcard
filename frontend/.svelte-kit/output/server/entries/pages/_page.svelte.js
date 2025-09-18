@@ -1,0 +1,8 @@
+import { c as create_ssr_component } from "../../chunks/ssr.js";
+import "../../chunks/auth.js";
+const Page = create_ssr_component(($$result, $$props, $$bindings, slots) => {
+  return `${$$result.head += `<!-- HEAD_svelte-1b42kj6_START -->${$$result.title = `<title>Flashcard App</title>`, ""}<!-- HEAD_svelte-1b42kj6_END -->`, ""} ${`<div class="min-h-screen flex items-center justify-center bg-gray-50" data-svelte-h="svelte-1ewnt0p"><div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div></div>`}`;
+});
+export {
+  Page as default
+};

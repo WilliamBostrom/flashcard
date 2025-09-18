@@ -1,0 +1,76 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User modell för autentisering
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relationer
+  decks     Deck[]
+  items     Item[]
+  
+  @@map("users")
+}
+
+// Exempel modell för flashcards
+model Flashcard {
+  id          String   @id @default(cuid())
+  front       String
+  back        String
+  category    String?
+  difficulty  Int      @default(1) // 1-5 skala
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relationer
+  deckId      String?
+  deck        Deck?    @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  
+  @@map("flashcards")
+}
+
+// Exempel modell för flashcard decks
+model Deck {
+  id          String      @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  
+  // Relationer
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  flashcards  Flashcard[]
+  
+  @@map("decks")
+}
+
+// Item modell för CRUD operationer
+model Item {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  completed   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relationer
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("items")
+}

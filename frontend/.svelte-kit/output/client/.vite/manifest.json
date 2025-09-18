@@ -1,0 +1,129 @@
+{
+  ".svelte-kit/generated/client-optimized/app.js": {
+    "dynamicImports": [
+      ".svelte-kit/generated/client-optimized/nodes/0.js",
+      ".svelte-kit/generated/client-optimized/nodes/1.js",
+      ".svelte-kit/generated/client-optimized/nodes/2.js",
+      ".svelte-kit/generated/client-optimized/nodes/3.js",
+      ".svelte-kit/generated/client-optimized/nodes/4.js",
+      ".svelte-kit/generated/client-optimized/nodes/5.js"
+    ],
+    "file": "_app/immutable/entry/app.c9182ce2.js",
+    "imports": [
+      "_scheduler.b95eede2.js",
+      "_index.d04de27c.js"
+    ],
+    "isEntry": true,
+    "src": ".svelte-kit/generated/client-optimized/app.js"
+  },
+  ".svelte-kit/generated/client-optimized/nodes/0.css": {
+    "file": "_app/immutable/assets/0.da5d5218.css",
+    "src": ".svelte-kit/generated/client-optimized/nodes/0.css"
+  },
+  ".svelte-kit/generated/client-optimized/nodes/0.js": {
+    "css": [
+      "_app/immutable/assets/0.da5d5218.css"
+    ],
+    "file": "_app/immutable/nodes/0.2a7d32ad.js",
+    "imports": [
+      "_scheduler.b95eede2.js",
+      "_index.d04de27c.js",
+      "_navigation.7ef558d9.js",
+      "_singletons.6b5aefa2.js"
+    ],
+    "isDynamicEntry": true,
+    "isEntry": true,
+    "src": ".svelte-kit/generated/client-optimized/nodes/0.js"
+  },
+  ".svelte-kit/generated/client-optimized/nodes/1.js": {
+    "file": "_app/immutable/nodes/1.24dc28ff.js",
+    "imports": [
+      "_scheduler.b95eede2.js",
+      "_index.d04de27c.js",
+      "_singletons.6b5aefa2.js"
+    ],
+    "isDynamicEntry": true,
+    "isEntry": true,
+    "src": ".svelte-kit/generated/client-optimized/nodes/1.js"
+  },
+  ".svelte-kit/generated/client-optimized/nodes/2.js": {
+    "file": "_app/immutable/nodes/2.97be85cc.js",
+    "imports": [
+      "_scheduler.b95eede2.js",
+      "_index.d04de27c.js",
+      "_navigation.7ef558d9.js"
+    ],
+    "isDynamicEntry": true,
+    "isEntry": true,
+    "src": ".svelte-kit/generated/client-optimized/nodes/2.js"
+  },
+  ".svelte-kit/generated/client-optimized/nodes/3.js": {
+    "file": "_app/immutable/nodes/3.c017896c.js",
+    "imports": [
+      "_scheduler.b95eede2.js",
+      "_index.d04de27c.js",
+      "_api.7dd60cf6.js",
+      "_navigation.7ef558d9.js"
+    ],
+    "isDynamicEntry": true,
+    "isEntry": true,
+    "src": ".svelte-kit/generated/client-optimized/nodes/3.js"
+  },
+  ".svelte-kit/generated/client-optimized/nodes/4.js": {
+    "file": "_app/immutable/nodes/4.84687e8d.js",
+    "imports": [
+      "_scheduler.b95eede2.js",
+      "_index.d04de27c.js",
+      "_api.7dd60cf6.js",
+      "_navigation.7ef558d9.js"
+    ],
+    "isDynamicEntry": true,
+    "isEntry": true,
+    "src": ".svelte-kit/generated/client-optimized/nodes/4.js"
+  },
+  ".svelte-kit/generated/client-optimized/nodes/5.js": {
+    "file": "_app/immutable/nodes/5.7bf17307.js",
+    "imports": [
+      "_scheduler.b95eede2.js",
+      "_index.d04de27c.js",
+      "_api.7dd60cf6.js",
+      "_navigation.7ef558d9.js"
+    ],
+    "isDynamicEntry": true,
+    "isEntry": true,
+    "src": ".svelte-kit/generated/client-optimized/nodes/5.js"
+  },
+  "_api.7dd60cf6.js": {
+    "file": "_app/immutable/chunks/api.7dd60cf6.js"
+  },
+  "_index.d04de27c.js": {
+    "file": "_app/immutable/chunks/index.d04de27c.js",
+    "imports": [
+      "_scheduler.b95eede2.js"
+    ]
+  },
+  "_navigation.7ef558d9.js": {
+    "file": "_app/immutable/chunks/navigation.7ef558d9.js",
+    "imports": [
+      "_singletons.6b5aefa2.js"
+    ]
+  },
+  "_scheduler.b95eede2.js": {
+    "file": "_app/immutable/chunks/scheduler.b95eede2.js"
+  },
+  "_singletons.6b5aefa2.js": {
+    "file": "_app/immutable/chunks/singletons.6b5aefa2.js",
+    "imports": [
+      "_scheduler.b95eede2.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/client/start.js": {
+    "file": "_app/immutable/entry/start.832b21b6.js",
+    "imports": [
+      "_scheduler.b95eede2.js",
+      "_singletons.6b5aefa2.js"
+    ],
+    "isEntry": true,
+    "src": "node_modules/@sveltejs/kit/src/runtime/client/start.js"
+  }
+}
